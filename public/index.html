@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frase do dia</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <p class="kicker">Frases do mês</p>
+        <h1>Frase do dia</h1>
+        <p id="dia" class="dia"></p>
+        <blockquote id="frase" aria-live="polite">Carregando…</blockquote>
+        <p id="erro" class="erro" hidden></p>
+        <form id="form">
+            <label for="campo-dia">Ver outro dia</label>
+            <div class="acoes">
+                <input id="campo-dia" name="dia" type="number" min="1" max="31" inputmode="numeric" required>
+                <button type="submit">Mostrar</button>
+                <button type="button" id="hoje">Hoje</button>
+            </div>
+        </form>
+    </main>
+    <script src="/main.js"></script>
+</body>
+</html>

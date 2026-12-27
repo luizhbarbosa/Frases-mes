@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const { frases } = require('./frases');
 
@@ -20,7 +21,9 @@ function escolherFrase(lista, diaDoMes) {
 function criarApp(listaFrases = frases) {
     const app = express();
 
-    app.get('/', (req, res) => {
+    app.use(express.static(path.join(__dirname, 'public')));
+
+    app.get('/api/frase', (req, res) => {
         if (!Array.isArray(listaFrases) || listaFrases.length === 0) {
             return res.status(500).json({ erro: 'Nenhuma frase cadastrada.' });
         }
