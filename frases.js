@@ -1,4 +1,4 @@
-frases = [
+const frases = [
     'A persistência é o caminho do êxito.',
     'A maior de todas as torres começa no solo.',
     'Siga os bons e aprenda com eles.',
@@ -21,15 +21,14 @@ frases = [
     'Inspiração vem dos outros. Motivação vem de dentro de nós.',
     'A vida trará coisas boas se tiver paciência.',
     'Demonstre amor e alegria em todas as oportunidades e verá que a paz nasce dentro de si.',
-    'Realize o obvio, pense no improvável e conquiste o impossível.',
+    'Realize o óbvio, pense no improvável e conquiste o impossível.',
     'Acredite em milagres, mas não dependa deles.',
     'Nós somos o que pensamos.',
     'O sucesso não ocorre por acaso.',
     'Talento é dom, é graça. E sucesso nada tem a ver com sorte, mas com determinação e trabalho.',
     'Boa sorte é o que acontece quando a oportunidade encontra o planejamento.',
     'A arte de vencer se aprende nas derrotas.',
-    'Tenho paciência e penso: todo o mal traz consigo algum bem.',
-    'O destino não é uma questão de sorte, é uma questão de escolha. Não é algo a se esperar, é algo a se conquistar.'
-]
+    'Tenho paciência e penso: todo o mal traz consigo algum bem.'
+];
 
-exports.frases = frases;
+module.exports = { frases };

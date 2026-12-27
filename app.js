@@ -1,22 +1,59 @@
 const express = require('express');
-const frasesModule = require('./frases'); // Importa o módulo com as frases
-const app = express();
+const { frases } = require('./frases');
+
 const PORT = process.env.PORT || 3000;
+const TIMEZONE = 'America/Sao_Paulo';
 
-// Rota para obter a frase do dia
-app.get('/', (req, res) => {
-    const frases = frasesModule.frases;
-    const diaDoMes = new Date().getDate(); // Obtém o dia do mês atual
-    const indiceDaFrase = diaDoMes % frases.length; // Calcula o índice da frase com base no dia do mês
+function diaEmSaoPaulo(date = new Date()) {
+    const dia = new Intl.DateTimeFormat('en-US', {
+        timeZone: TIMEZONE,
+        day: 'numeric',
+    }).format(date);
 
-    const fraseDoDia = frases[indiceDaFrase]; // Obtém a frase do dia
+    return Number(dia);
+}
 
-    res.json({ frase: fraseDoDia, diaDoMes: diaDoMes });
-});
+function escolherFrase(lista, diaDoMes) {
+    return lista[(diaDoMes - 1) % lista.length];
+}
 
-// Iniciar o servidor
-app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
-});
+function criarApp(listaFrases = frases) {
+    const app = express();
 
-module.exports = app; // Exporta o app para testes unitários
+    app.get('/', (req, res) => {
+        if (!Array.isArray(listaFrases) || listaFrases.length === 0) {
+            return res.status(500).json({ erro: 'Nenhuma frase cadastrada.' });
+        }
+
+        let diaDoMes;
+
+        if (req.query.dia !== undefined) {
+            diaDoMes = Number(req.query.dia);
+
+            if (!Number.isInteger(diaDoMes) || diaDoMes < 1 || diaDoMes > 31) {
+                return res.status(400).json({
+                    erro: 'O parâmetro dia deve ser um inteiro de 1 a 31.',
+                });
+            }
+        } else {
+            diaDoMes = diaEmSaoPaulo();
+        }
+
+        res.json({
+            frase: escolherFrase(listaFrases, diaDoMes),
+            diaDoMes,
+        });
+    });
+
+    return app;
+}
+
+const app = criarApp();
+
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor rodando na porta ${PORT}`);
+    });
+}
+
+module.exports = { app, criarApp, diaEmSaoPaulo, escolherFrase };
